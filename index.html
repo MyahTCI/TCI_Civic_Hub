@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>TCI CivicHub — Searchable Turks &amp; Caicos Government Guide</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0F172A',
+              light: '#1E293B',
+            },
+            teal: {
+              tci: '#0D9488',
+              dark: '#0F766E',
+              light: '#CCFBF1',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Global box-sizing & strict overflow guard for all mobile resolutions */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-text-size-adjust: 100%;
+    }
+    /* Prevent iOS Safari auto-zoom on form inputs */
+    input[type="text"],
+    input[type="search"],
+    textarea,
+    select {
+      font-size: 16px;
+    }
+    /* Safe-area padding utilities for notched phones */
+    .safe-top {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+    .drawer-backdrop {
+      transition: opacity 0.25s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    @media (hover: hover) {
+      .card-hover:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+        border-color: #CBD5E1;
+      }
+    }
+    /* Custom touch-friendly checkbox styling */
+    .check-item input:checked + .check-box {
+      background-color: #0D9488;
+      border-color: #0D9488;
+    }
+    .check-item input:checked ~ .check-label {
+      color: #64748B;
+      text-decoration: line-through;
+    }
+    /* Hide horizontal scrollbar on swipeable pill rows */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    /* Fluid hero heading */
+    .hero-title {
+      font-size: clamp(1.75rem, 5vw, 3rem);
+      line-height: 1.15;
+    }
+  </style>
+</head>
+<body class="antialiased min-h-[100dvh] flex flex-col">
+
+  <!-- Sticky Responsive Header -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 w-full">
+    <div class="w-full max-w-6xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <!-- CivicHub Logo Mark -->
+        <a href="#" class="flex items-center gap-2 group focus:outline-none shrink-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-[#0F172A] flex items-center justify-center shrink-0 shadow-sm group-hover:bg-[#0D9488] transition-colors">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />
+            </svg>
+          </div>
+          <span class="font-bold text-[#0F172A] tracking-tight text-sm sm:text-lg whitespace-nowrap">
+            TCI <span class="text-[#0D9488]">CivicHub</span>
+          </span>
+        </a>
+        <!-- Independent Resource Badge -->
+        <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#0D9488]"></span>
+          Independent Resource
+        </span>
+      </div>
+
+      <nav class="flex items-center gap-2 sm:gap-5 text-xs sm:text-sm font-medium text-slate-600 shrink-0">
+        <a href="#guides" class="hover:text-[#0F172A] transition-colors hidden sm:inline">Guides</a>
+        <a href="#portals" class="hover:text-[#0F172A] transition-colors hidden sm:inline">Official Portals</a>
+        <a href="mailto:sponsors@tcicivichub.example?subject=TCI%20CivicHub%20Sponsorship%20Inquiry" class="inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-lg bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition-colors text-xs sm:text-sm font-semibold whitespace-nowrap min-h-[36px]">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+          Sponsor a Guide
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full">
+
+    <!-- Hero & Live Search Section -->
+    <section class="bg-white border-b border-slate-200 w-full">
+      <div class="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 lg:py-16 text-center">
+        <!-- Mobile Independent Badge -->
+        <div class="md:hidden mb-3 flex justify-center">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#0D9488]"></span>
+            Independent Resource
+          </span>
+        </div>
+
+        <h1 class="hero-title font-extrabold text-[#0F172A] tracking-tight break-words">
+          Turks &amp; Caicos government info, <span class="text-[#0D9488]">in plain English.</span>
+        </h1>
+        <p class="mt-3 sm:mt-4 text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+          Plain-English guides, step-by-step checklists, fee snapshots, and direct links to official <span class="font-medium text-[#0F172A]">.gov.tc</span> portals—organized in one searchable place.
+        </p>
+
+        <!-- Live Search Input -->
+        <div class="mt-6 sm:mt-8 w-full max-w-2xl mx-auto">
+          <div class="relative group w-full">
+            <div class="absolute inset-y-0 left-0 pl-3.5 sm:pl-4 flex items-center pointer-events-none">
+              <svg class="h-5 w-5 text-slate-400 group-focus-within:text-[#0D9488] transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+              </svg>
+            </div>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search work permits, investor permit, police record, stamp duty..."
+              class="w-full pl-11 sm:pl-12 pr-12 py-3.5 sm:py-4 rounded-xl bg-white border border-slate-300 text-[#0F172A] placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0D9488] focus:border-[#0D9488] transition-all"
+              autocomplete="off"
+              aria-label="Search TCI government guides"
+            />
+            <button
+              id="clearSearchBtn"
+              class="hidden absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 min-w-[44px] justify-center"
+              aria-label="Clear search"
+            >
+              <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Quick Search Pill Tags -->
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-2">
+            <span class="text-xs font-medium text-slate-500 mr-0.5 w-full sm:w-auto mb-0.5 sm:mb-0">Popular:</span>
+            <button class="quick-tag px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-[#CCFBF1] hover:text-[#0F766E] border border-slate-200 transition-colors" data-query="Work Permit">Work Permit</button>
+            <button class="quick-tag px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-[#CCFBF1] hover:text-[#0F766E] border border-slate-200 transition-colors" data-query="25-Year">25-Year Permit</button>
+            <button class="quick-tag px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-[#CCFBF1] hover:text-[#0F766E] border border-slate-200 transition-colors" data-query="BOTC">BOTC Passport</button>
+            <button class="quick-tag px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-[#CCFBF1] hover:text-[#0F766E] border border-slate-200 transition-colors" data-query="Business">Business License</button>
+            <button class="quick-tag px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-[#CCFBF1] hover:text-[#0F766E] border border-slate-200 transition-colors" data-query="Police Record">Police Record</button>
+            <button class="quick-tag px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 hover:bg-[#CCFBF1] hover:text-[#0F766E] border border-slate-200 transition-colors" data-query="Stamp Duty">Stamp Duty</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Container -->
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-8">
+
+      <!-- Category Filter Tabs & Result Count -->
+      <section id="guides" class="space-y-5 sm:space-y-6 w-full">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <!-- Horizontally scrollable pill row on mobile, wraps cleanly on sm+ -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar whitespace-nowrap flex-nowrap sm:flex-wrap pb-1 sm:pb-0 -mx-4 px-4 sm:mx-0 sm:px-0" id="categoryTabs" role="tablist" aria-label="Guide categories">
+            <!-- Populated dynamically by JS -->
+          </div>
+          <div class="flex items-center justify-between sm:justify-end gap-3 text-xs font-medium text-slate-500 whitespace-nowrap">
+            <span id="dataSourceBadge" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-slate-500 text-[11px]">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+              Loading...
+            </span>
+            <span id="resultsCount">Showing 0 guides</span>
+          </div>
+        </div>
+
+        <!-- Searchable Guide Cards Grid -->
+        <div id="guidesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 w-full">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-12 sm:py-16 px-4 bg-white rounded-2xl border border-slate-200 w-full">
+          <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <h3 class="text-base font-semibold text-[#0F172A]">No matching guides found</h3>
+          <p class="text-sm text-slate-500 mt-1">Try searching for "Work Permit", "BOTC", "Apostille", or clearing your filters.</p>
+          <button id="resetFiltersBtn" class="mt-4 px-5 py-2.5 rounded-xl bg-[#0F172A] text-white text-sm font-medium hover:bg-[#1E293B] transition-colors min-h-[44px]">
+            Reset Search &amp; Filters
+          </button>
+        </div>
+      </section>
+
+      <!-- Official Portal Quick-Directory Section -->
+      <section id="portals" class="pt-4 sm:pt-6 w-full">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4 sm:mb-5">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-[#0F172A] tracking-tight">Official Portal Quick-Directory</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Direct links to official Turks and Caicos Islands government online services.</p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium text-[#0D9488]">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+            Verified .gov.tc links
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 w-full" id="portalsGrid">
+          <!-- Populated by JS -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Clean Subtle Footer (NO Policy Alerts Subscription) -->
+  <footer class="bg-white border-t border-slate-200 mt-12 sm:mt-16 w-full safe-bottom">
+    <div class="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-[#0F172A] flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-bold text-[#0F172A] tracking-tight text-base">TCI <span class="text-[#0D9488]">CivicHub</span></span>
+            <p class="text-xs text-slate-500">Plain-English guides, checklists &amp; portal links for TCI residents and businesses.</p>
+          </div>
+        </div>
+
+        <a
+          href="mailto:sponsors@tcicivichub.example?subject=TCI%20CivicHub%20Sponsorship%20Inquiry"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-50 border border-dashed border-amber-400 text-amber-900 hover:bg-amber-100 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap min-h-[42px]"
+        >
+          Interested in sponsoring a guide? Inquire here
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Independent Resource Disclaimer -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
+        <p class="leading-relaxed max-w-3xl break-words">
+          <strong class="text-slate-700">Disclaimer:</strong> TCI CivicHub is an independent informational resource and is not an official website of the Government of the Turks and Caicos Islands. Always verify final fees, deadlines, and legal requirements on official <span class="font-medium text-slate-700">.gov.tc</span> portals.
+        </p>
+        <p class="shrink-0">&copy; 2026 TCI CivicHub</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Responsive Slide-Over Guide Detail Drawer (Full-width sheet on mobile, slide-over on desktop) -->
+  <div id="guideDrawer" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
+    <!-- Backdrop -->
+    <div id="drawerBackdrop" class="drawer-backdrop fixed inset-0 bg-slate-900/50 backdrop-blur-[2px] opacity-0"></div>
+
+    <!-- Drawer Panel Container -->
+    <div class="fixed inset-0 sm:inset-y-0 sm:right-0 sm:left-auto flex justify-end pointer-events-none">
+      <div
+        id="drawerPanel"
+        class="drawer-panel pointer-events-auto w-full sm:max-w-xl h-[100dvh] bg-white shadow-2xl flex flex-col translate-x-full"
+      >
+        <!-- Sticky Drawer Header -->
+        <div class="shrink-0 bg-white border-b border-slate-200 px-4 sm:px-6 py-3.5 safe-top flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2 min-w-0 flex-wrap">
+            <span id="drawerCategory" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#CCFBF1] text-[#0F766E] whitespace-nowrap"></span>
+            <span id="drawerVerified" class="text-[11px] text-slate-500 truncate"></span>
+          </div>
+          <button
+            id="closeDrawerBtn"
+            class="p-2 rounded-xl text-slate-500 hover:text-[#0F172A] hover:bg-slate-100 transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center shrink-0"
+            aria-label="Close guide"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Scrollable Drawer Body -->
+        <div class="flex-1 overflow-y-auto px-4 sm:px-6 py-5 space-y-6 overscroll-contain">
+          <!-- Title & Summary -->
+          <div>
+            <h2 id="drawerTitle" class="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight leading-snug break-words"></h2>
+            <p id="drawerSummary" class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed break-words"></p>
+          </div>
+
+          <!-- Interactive Touch-Friendly Checklist -->
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <h3 class="text-base font-bold text-[#0F172A]">Step-by-Step Checklist</h3>
+              <span id="checklistProgressText" class="text-xs font-semibold text-[#0D9488] whitespace-nowrap">0 of 0 done</span>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-3.5">
+              <div id="checklistProgressBar" class="h-full bg-[#0D9488] rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+            <div id="drawerChecklist" class="space-y-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Responsive Fees Table -->
+          <div>
+            <h3 class="text-base font-bold text-[#0F172A] mb-2.5">Estimated Fees</h3>
+            <div class="overflow-x-auto rounded-xl border border-slate-200 w-full">
+              <table class="min-w-full divide-y divide-slate-200 text-xs sm:text-sm">
+                <thead class="bg-slate-50">
+                  <tr>
+                    <th scope="col" class="px-3 sm:px-4 py-3 text-left text-[11px] font-semibold text-slate-600 uppercase tracking-wider">Item / Fee Type</th>
+                    <th scope="col" class="px-3 sm:px-4 py-3 text-right text-[11px] font-semibold text-slate-600 uppercase tracking-wider whitespace-nowrap">Amount</th>
+                  </tr>
+                </thead>
+                <tbody id="drawerFeesTable" class="divide-y divide-slate-200 bg-white">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Prominent Service-Matched Sponsorship Callout Box -->
+          <div class="rounded-2xl border-2 border-dashed border-amber-400 bg-amber-50 p-4 sm:p-5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span id="drawerSponsorType" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-900"></span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-200/80 text-amber-900">Available Slot</span>
+            </div>
+            <h4 id="drawerSponsorSlotLabel" class="text-sm sm:text-base font-bold text-amber-950 leading-snug break-words"></h4>
+            <p id="drawerSponsorMatch" class="text-xs sm:text-sm text-amber-900/90 leading-relaxed break-words"></p>
+            <div class="pt-1">
+              <a
+                id="drawerSponsorLink"
+                href="#"
+                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm min-h-[42px]"
+              >
+                <span id="drawerSponsorCta">Inquire About This Slot</span>
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Drawer Bottom Action Bar -->
+        <div class="shrink-0 bg-white border-t border-slate-200 px-4 sm:px-6 pt-3 safe-bottom flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 block">Official Portal</span>
+            <p id="drawerPortalName" class="text-xs sm:text-sm font-bold text-[#0F172A] truncate"></p>
+          </div>
+          <a
+            id="drawerPortalLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#0F172A] hover:bg-[#1E293B] text-white text-sm font-semibold transition-colors whitespace-nowrap min-h-[44px]"
+          >
+            Open Official Portal
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Embedded Fallback Guides (All 10 Guides) ---
+    // Used automatically when guides.json is unavailable (e.g., local file:// or preview sandbox)
+    const FALLBACK_GUIDES = [
+      {
+        id: 'work-permit-renewal',
+        category: 'Immigration',
+        title: 'Work Permit Renewal & 10-Year Cap',
+        summary: 'Step-by-step renewal guide under the Immigration Act 2026, including local recruitment logging and NIB/NHIB compliance.',
+        lastVerified: 'Dec 2026',
+        portalName: 'Border Force APS',
+        portalUrl: 'https://borderforceapps.gov.tc',
+        checklist: [
+          'Confirm employee has not exceeded the 10-year work permit cap',
+          'Archive newspaper ads and interview logs proving local recruitment efforts',
+          'Obtain current NIB and NHIB compliance certificates',
+          'Complete employer renewal form and upload passport bio-data page',
+          'Pay non-refundable administration and repatriation fees via ePay or APS'
+        ],
+        fees: [
+          { item: 'Administration Fee (Non-refundable)', amount: '$150 USD' },
+          { item: 'Annual Permit Fee (Varies by category)', amount: '$500 – $10,000+ USD' },
+          { item: 'Fast Track Option (7 business days)', amount: '$500 USD' }
+        ],
+        sponsorship: {
+          placementType: 'Sponsored Immigration Specialist',
+          matchReason: 'Directly matched to Work Permit filings & 10-year cap compliance',
+          slotLabel: 'Available Sponsor Slot: Immigration Law Firm or Permit Consultant',
+          ctaText: 'Inquire About This Slot'
+        }
+      },
+      {
+        id: 'investor-25-year-permit',
+        category: 'Immigration',
+        title: '25-Year Long Term Investor Permit',
+        summary: 'Overview of the renewable 25-year Long Term Residence Permit introduced in late 2026 to replace PR-by-investment.',
+        lastVerified: 'Dec 2026',
+        portalName: 'Border Force APS',
+        portalUrl: 'https://borderforceapps.gov.tc',
+        checklist: [
+          'Verify qualifying real estate or approved business investment threshold',
+          'Compile proof of funds and source-of-wealth documentation',
+          'Gather police record certificate from country of residence',
+          'Obtain medical/health certificate from an approved clinic',
+          'Submit application packet noting non-naturalization terms'
+        ],
+        fees: [
+          { item: 'Application Processing Fee', amount: '$1,500 USD' },
+          { item: 'Permit Issuance Fee (Tiered by island)', amount: 'Check APS Schedule' }
+        ],
+        sponsorship: {
+          placementType: 'Sponsored Real Estate & Legal Partner',
+          matchReason: 'Directly matched to Investor Permits & qualifying property purchases',
+          slotLabel: 'Available Sponsor Slot: Real Estate Brokerage or Conveyancing Attorney',
+          ctaText: 'Inquire About This Slot'
+        }
+      },
+      {
+        id: 'temporary-work-permit-labour-clearance',
+        category: 'Immigration',
+        title: 'Temporary Work Permits & Labour Clearance',
+        summary: 'How employers secure short-term work permits (TWP) and complete mandatory Employment Services Labour Clearance before filing.',
+        lastVerified: 'Dec 2026',
+        portalName: 'Border Force APS',
+        portalUrl: 'https://borderforceapps.gov.tc',
+        checklist: [
+          'Post the job vacancy locally and record responses from Turks and Caicos Islanders',
+          'Submit Labour Clearance request to the Employment Services Department',
+          'Prepare employer support letter specifying exact dates and scope of work',
+          'Upload applicant passport bio-data page, photo, and travel itinerary',
+          'Pay the Temporary Work Permit fee on APS or ePay before the worker arrives'
+        ],
+        fees: [
+          { item: 'Labour Clearance Filing', amount: 'Check Employment Services' },
+          { item: 'Temporary Work Permit (Varies by duration)', amount: '$150 – $500+ USD' }
+        ],
+        sponsorship: {
+          placementType: 'Sponsored HR & Recruitment Partner',
+          matchReason: 'Directly matched to Labour Clearance postings & short-term work permits',
+          slotLabel: 'Available Sponsor Slot: HR Consultancy or Immigration Permit Agency',
+          ctaText: 'Inquire About This Slot'
+        }
+      },
+      {
+        id: 'botc-passports-status-cards',
+        category: 'Citizenship & Status',
+        title: 'BOTC Passports, National Status Cards & Belonger Status',
+        summary: 'Application steps for British Overseas Territories Citizen (BOTC) passports, TCI National Status Cards, and Belonger Status.',
+        lastVerified: 'Dec 2026',
+        portalName: 'Citizenship & Registration',
+        portalUrl: 'https://www.gov.tc/bordercontrol/services',
+        checklist: [
+          'Confirm eligibility category (by birth, descent, grant, or spouse)',
+          'Gather certified birth, marriage, or naturalization certificates',
+          'Obtain compliant passport photographs signed by a qualified countersignatory',
+          'Complete the relevant Department of Citizenship & Registration application form',
+          'Submit biometric/supporting documents and pay fees via ePay TCI'
+        ],
+        fees: [
+          { item: 'BOTC Passport (Adult / Child)', amount: 'Verify current schedule' },
+          { item: 'National Status Card / Replacement', amount: 'Verify current schedule' }
+        ],
+        sponsorship: {
+          placementType: 'Sponsored Citizenship Law Partner',
+          matchReason: 'Directly matched to BOTC Passports, Status Cards & Belonger filings',
+          slotLabel: 'Available Sponsor Slot: Immigration & Citizenship Law Firm',
+          ctaText: 'Inquire About This Slot'
+        }
+      },
+      {
+        id: 'visitor-visas-extensions',
+        category: 'Immigration',
+        title: 'Visitor Visas & Extensions',
+        summary: 'Entry visa requirements for non-visa-exempt nationals and how to apply for a lawful stay extension while in TCI.',
+        lastVerified: 'Dec 2026',
+        portalName: 'Border Force APS',
+        portalUrl: 'https://borderforceapps.gov.tc',
+        checklist: [
+          'Confirm whether your nationality requires a pre-arrival Visitor Visa',
+          'Prepare valid passport (minimum 6 months validity), return ticket, and accommodation proof',
+          'Show proof of sufficient funds for the duration of your stay',
+          'For extensions, apply before your current entry stamp expires',
+          'Pay visa or extension processing fee via Border Force APS / ePay'
+        ],
+        fees: [
+          { item: 'Visitor Visa Application Fee', amount: 'Verify current schedule' },
+          { item: 'Visitor Stay Extension Fee', amount: 'Verify current schedule' }
+        ],
+        sponsorship: {
+          placementType: 'Sponsored Travel & Visa Partner',
+          matchReason: 'Directly matched to Visitor Visa packets & stay extensions',
+          slotLabel: 'Available Sponsor Slot: Travel Agency or Visa Concierge Service',
+          ctaText: 'Inquire About This Slot'
+        }
+      },
+      {
+        id: 'business-registration',
+        category: 'Business & Tax',
+        title: 'Register a Business & Trade License',
+        summary: 'How to incorporate or register a local business name, apply for a Business License, and link to Inland Revenue.',
+        lastVerified: 'Dec 2026',
+        portalName: 'Inland Revenue (BusReg)',
+        portalUrl: 'https://busreg.gov.tc',
+        checklist: [
+          'Conduct a business name availability check via K-Registry',
+          'Prepare Memorandum & Articles or sole proprietor registration details',
+          'Submit Business License application on busreg.gov.tc',
+          'Register for NIB and NHIB employer numbers if hiring staff',
+          'Pay annual license fee via ePay'
+        ],
+        fees: [
+          { item: 'Business Name Registration', amount: '$100 USD' },
+          { item: 'Annual Business License (varies by sector)', amount: '$150 – $5,000 USD' }
+        ],
+        sponsorship: {
+          placementType: 'Sponsored Corporate Service Provider',
+          matchReason: 'Directly matched to Business Incorporation, Accounting & Licensing',
+          slotLabel: 'Available Sponsor Slot: Corporate Services, CPA, or Business Law Firm',
+          ctaText: 'Inquire About This Slot'
+        }
+      },
+      {
+        id: 'vital-records-bdm',
+        category: 'Vital & Legal',
+        title: 'Birth, Death & Marriage Certificates / Reprints',
+        summary: 'Registration deadlines, reprint procedures, and fees for official vital records through the Registrar General.',
+        lastVerified: 'Dec 2026',
+        portalName: 'Registrar General',
+        portalUrl: 'https://www.gov.tc/registry/services',
+        checklist: [
+          'Verify registration deadlines (42 days for births; 21 days for deaths)',
+          'Provide hospital/medical notification or marriage register details',
+          'Complete the appropriate Registrar General certificate request form',
+          'Present valid photo ID (or authorization letter if collecting for someone else)',
+          'Pay registration or reprint fee via ePay TCI and retain the receipt'
+        ],
+        fees: [
+          { item: 'Birth / Death Certificate Reprint', amount: '$20 USD' },
+          { item: 'Late Birth Registration Penalty (after 42 days)', amount: '$200 USD' },
+          { item: 'Marriage Certificate', amount: '$40 USD' }
+        ],
+        sponsorship: {
+          placementType: 'Sponsored Notary & Courier Partner',
+          matchReason: 'Directly matched to vital record certification & document pickup/delivery',
+          slotLabel: 'Available Sponsor Slot: Licensed Notary Public or Local Courier Service',
+          ctaText: 'Inquire About This Slot'
+        }
+      },
+      {
+        id: 'deed-poll-apostilles',
+        category: 'Vital & Legal',
+        title: 'Deed Poll (Name Change) & Apostilles',
+        summary: 'How to legally register a change of name by Deed Poll and obtain Apostille legalization for TCI documents used overseas.',
+        lastVerified: 'Dec 2026',
+        portalName: 'Registrar General',
+        portalUrl: 'https://www.gov.tc/registry/procedures',
+        checklist: [
+          'For Deed Poll: prepare 3 original copies signed before a qualified witness',
+          'Arrange required Gazette publication notice for legal name change',
+          'For Apostille: bring the original signed TCI public document or notarized copy',
+          'Submit documents to the Registrar General / authorized office',
+          'Pay office charges and stamp duty via ePay TCI before collection'
+        ],
+        fees: [
+          { item: 'Deed Poll Office Registration Charge', amount: '$100 USD' },
+          { item: 'Apostille Legalization Fee', amount: 'Verify current schedule' }
+        ],
+        sponsorship: {
+          placementType: 'Sponsored Legal & Notary Partner',
+          matchReason: 'Directly matched to Deed Poll drafting, notarization & Apostille processing',
+          slotLabel: 'Available Sponsor Slot: Notary Public, Justice of the Peace, or Law Firm',
+          ctaText: 'Inquire About This Slot'
+        }
+      },
+      {
+        id: 'police-record',
+        category: 'Vital & Legal',
+        title: 'Apply for a TCI Police Record',
+        summary: 'Required documents, fingerprint procedures, and pickup/payment steps for residents and former residents.',
+        lastVerified: 'Dec 2026',
+        portalName: 'ePay TCI',
+        portalUrl: 'https://epaytcig.gov.tc',
+        checklist: [
+          'Complete the Police Record application form',
+          'Attach copy of valid passport and current permit/Belonger card',
+          'Pay the required processing fee on epaytcig.gov.tc and print receipt',
+          'Schedule or attend fingerprinting (for overseas/first-time applicants)',
+          'Collect certificate or arrange authorized courier pickup'
+        ],
+        fees: [
+          { item: 'Standard Processing Fee', amount: '$25 USD' },
+          { item: 'Express / Expedited Fee', amount: '$50 USD' }
+        ],
+        sponsorship: {
+          placementType: 'Sponsored Document & Courier Partner',
+          matchReason: 'Directly matched to Police Record notarization, fingerprinting & courier delivery',
+          slotLabel: 'Available Sponsor Slot: Licensed Notary Public or Local Courier Service',
+          ctaText: 'Inquire About This Slot'
+        }
+      },
+      {
+        id: 'stamp-duty-land',
+        category: 'Property',
+        title: 'Property Transfer & Stamp Duty',
+        summary: 'Plain-English guide to calculating Stamp Duty, registering land transfers, and checking title status.',
+        lastVerified: 'Dec 2026',
+        portalName: 'TCI Land Registry',
+        portalUrl: 'https://gov.tc',
+        checklist: [
+          'Order an official Land Register extract to verify title and charges',
+          'Confirm applicable Stamp Duty band based on island and purchase price',
+          'Execute transfer instrument before a qualified witness or attorney',
+          'Submit stamped transfer documents to the Land Registry',
+          'Collect updated Land Certificate once registration completes'
+        ],
+        fees: [
+          { item: 'Stamp Duty (Tiered by island & value)', amount: '6.5% – 10% (typical bands)' },
+          { item: 'Land Registry Filing Fee', amount: '$50 – $150 USD' }
+        ],
+        sponsorship: {
+          placementType: 'Sponsored Conveyancing & Valuation Partner',
+          matchReason: 'Directly matched to Property Transfers, Stamp Duty & Title Checks',
+          slotLabel: 'Available Sponsor Slot: Conveyancing Attorney or Property Valuer',
+          ctaText: 'Inquire About This Slot'
+        }
+      }
+    ];
+
+    const OFFICIAL_PORTALS = [
+      { name: 'Border Force APS', domain: 'borderforceapps.gov.tc', url: 'https://borderforceapps.gov.tc', desc: 'Work permits, TWPs & immigration apps' },
+      { name: 'ePay TCI', domain: 'epaytcig.gov.tc', url: 'https://epaytcig.gov.tc', desc: 'Online government fee payments & receipts' },
+      { name: 'Inland Revenue BusReg', domain: 'busreg.gov.tc', url: 'https://busreg.gov.tc', desc: 'Business licensing & trade registration' },
+      { name: 'Registrar General', domain: 'gov.tc/registry/services', url: 'https://www.gov.tc/registry/services', desc: 'Vital records, Deed Poll & Apostilles' },
+      { name: 'Citizenship & Registration', domain: 'gov.tc/bordercontrol/services', url: 'https://www.gov.tc/bordercontrol/services', desc: 'BOTC passports, status cards & Belonger' },
+      { name: 'GOV.TC Main Portal', domain: 'gov.tc', url: 'https://www.gov.tc', desc: 'Ministries, legislation, news & notices' }
+    ];
+
+    // --- State ---
+    let allGuides = [];
+    let activeCategory = 'All';
+    let searchQuery = '';
+    const checklistState = {};
+
+    // --- DOM Elements ---
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const categoryTabs = document.getElementById('categoryTabs');
+    const guidesGrid = document.getElementById('guidesGrid');
+    const resultsCount = document.getElementById('resultsCount');
+    const dataSourceBadge = document.getElementById('dataSourceBadge');
+    const emptyState = document.getElementById('emptyState');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+    const portalsGrid = document.getElementById('portalsGrid');
+
+    const guideDrawer = document.getElementById('guideDrawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const drawerPanel = document.getElementById('drawerPanel');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+
+    // --- Load guides.json with seamless fallback ---
+    async function loadGuides() {
+      try {
+        const res = await fetch('./guides.json');
+        if (!res.ok) throw new Error('guides.json not found');
+        const data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) throw new Error('Invalid JSON');
+        allGuides = data;
+        dataSourceBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Live: guides.json`;
+        dataSourceBadge.title = 'Loaded dynamically from ./guides.json';
+      } catch (err) {
+        allGuides = FALLBACK_GUIDES;
+        dataSourceBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Embedded preview`;
+        dataSourceBadge.title = 'guides.json not found in this environment — using built-in fallback data';
+      }
+      renderCategoryTabs();
+      renderGuides();
+    }
+
+    // --- Render Category Tabs Dynamically ---
+    function renderCategoryTabs() {
+      const uniqueCats = ['All', ...new Set(allGuides.map(g => g.category))];
+      categoryTabs.innerHTML = uniqueCats.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            role="tab"
+            aria-selected="${isActive}"
+            class="cat-tab shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap transition-colors border min-h-[38px] ${
+              isActive
+                ? 'bg-[#0F172A] text-white border-[#0F172A] shadow-sm'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:text-[#0F172A]'
+            }"
+            data-category="${cat}"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.category;
+          renderCategoryTabs();
+          renderGuides();
+        });
+      });
+    }
+
+    // --- Render Guides Grid ---
+    function renderGuides() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = allGuides.filter(g => {
+        const matchesCat = activeCategory === 'All' || g.category === activeCategory;
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const checklistText = (g.checklist || []).join(' ').toLowerCase();
+        const sponsorText = g.sponsorship
+          ? `${g.sponsorship.placementType} ${g.sponsorship.slotLabel} ${g.sponsorship.matchReason}`.toLowerCase()
+          : '';
+        return (
+          g.title.toLowerCase().includes(q) ||
+          g.summary.toLowerCase().includes(q) ||
+          g.category.toLowerCase().includes(q) ||
+          (g.portalName || '').toLowerCase().includes(q) ||
+          checklistText.includes(q) ||
+          sponsorText.includes(q)
+        );
+      });
+
+      resultsCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'guide' : 'guides'}`;
+
+      if (filtered.length === 0) {
+        guidesGrid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      guidesGrid.classList.remove('hidden');
+
+      guidesGrid.innerHTML = filtered.map(g => `
+        <article
+          onclick="openGuide('${g.id}')"
+          class="card-hover cursor-pointer bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 flex flex-col justify-between h-full group min-w-0"
+        >
+          <div class="min-w-0 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#CCFBF1] text-[#0F766E]">
+                ${g.category}
+              </span>
+              <span class="text-[11px] font-medium text-slate-400">
+                Verified ${g.lastVerified}
+              </span>
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-[#0F172A] group-hover:text-[#0D9488] transition-colors leading-snug break-words">
+              ${g.title}
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed break-words">
+              ${g.summary}
+            </p>
+          </div>
+
+          <div class="mt-4 space-y-3">
+            <!-- Service-Matched Sponsorship Badge on Every Card -->
+            <div class="rounded-xl bg-amber-50 border border-dashed border-amber-400 px-3 py-2.5 text-amber-950">
+              <div class="flex items-center justify-between gap-1 mb-0.5">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800">${g.sponsorship.placementType}</span>
+              </div>
+              <p class="text-xs font-medium text-amber-900 leading-snug break-words">${g.sponsorship.slotLabel}</p>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 min-w-0">
+              <span class="text-xs font-medium text-slate-500 truncate">${g.portalName}</span>
+              <span class="inline-flex items-center gap-1 text-xs font-semibold text-[#0D9488] shrink-0 group-hover:translate-x-0.5 transition-transform">
+                Checklist &amp; Fees
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // --- Render Official Portals Grid ---
+    function renderPortals() {
+      portalsGrid.innerHTML = OFFICIAL_PORTALS.map(p => `
+        <a
+          href="${p.url}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="card-hover bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between group min-w-0"
+        >
+          <div class="min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-sm text-[#0F172A] group-hover:text-[#0D9488] transition-colors break-words">${p.name}</span>
+              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#0D9488] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+            </div>
+            <p class="text-xs text-slate-500 mt-1 break-words">${p.desc}</p>
+          </div>
+          <span class="mt-3 text-xs font-medium text-[#0D9488] truncate">${p.domain}</span>
+        </a>
+      `).join('');
+    }
+
+    // --- Interactive Drawer Logic ---
+    window.openGuide = function (guideId) {
+      const guide = allGuides.find(g => g.id === guideId);
+      if (!guide) return;
+
+      if (!checklistState[guideId]) {
+        checklistState[guideId] = new Set();
+      }
+
+      document.getElementById('drawerCategory').textContent = guide.category;
+      document.getElementById('drawerVerified').textContent = `Verified ${guide.lastVerified}`;
+      document.getElementById('drawerTitle').textContent = guide.title;
+      document.getElementById('drawerSummary').textContent = guide.summary;
+      document.getElementById('drawerPortalName').textContent = guide.portalName;
+      document.getElementById('drawerPortalLink').href = guide.portalUrl;
+
+      // Populate matched sponsorship callout box
+      document.getElementById('drawerSponsorType').textContent = guide.sponsorship.placementType;
+      document.getElementById('drawerSponsorSlotLabel').textContent = guide.sponsorship.slotLabel;
+      document.getElementById('drawerSponsorMatch').textContent = guide.sponsorship.matchReason + '.';
+      document.getElementById('drawerSponsorCta').textContent = guide.sponsorship.ctaText || 'Inquire About This Slot';
+      document.getElementById('drawerSponsorLink').href =
+        `mailto:sponsors@tcicivichub.example?subject=${encodeURIComponent('Sponsor Inquiry: ' + guide.title)}`;
+
+      const checklistEl = document.getElementById('drawerChecklist');
+      checklistEl.innerHTML = guide.checklist.map((item, idx) => {
+        const isChecked = checklistState[guideId].has(idx);
+        return `
+          <label class="check-item flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors min-h-[48px]">
+            <input
+              type="checkbox"
+              class="sr-only"
+              ${isChecked ? 'checked' : ''}
+              onchange="toggleChecklistItem('${guideId}', ${idx}, ${guide.checklist.length})"
+            />
+            <span class="check-box mt-0.5 w-6 h-6 rounded-md border border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+              </svg>
+            </span>
+            <span class="check-label text-sm text-[#0F172A] leading-snug break-words transition-colors">${item}</span>
+          </label>
+        `;
+      }).join('');
+
+      updateChecklistProgress(guideId, guide.checklist.length);
+
+      document.getElementById('drawerFeesTable').innerHTML = guide.fees.map(f => `
+        <tr>
+          <td class="px-3 sm:px-4 py-3 font-medium text-[#0F172A] break-words">${f.item}</td>
+          <td class="px-3 sm:px-4 py-3 text-slate-700 font-semibold text-right whitespace-nowrap">${f.amount}</td>
+        </tr>
+      `).join('');
+
+      guideDrawer.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      requestAnimationFrame(() => {
+        drawerBackdrop.classList.remove('opacity-0');
+        drawerPanel.classList.remove('translate-x-full');
+      });
+    };
+
+    window.toggleChecklistItem = function (guideId, idx, total) {
+      if (!checklistState[guideId]) checklistState[guideId] = new Set();
+      if (checklistState[guideId].has(idx)) {
+        checklistState[guideId].delete(idx);
+      } else {
+        checklistState[guideId].add(idx);
+      }
+      updateChecklistProgress(guideId, total);
+    };
+
+    function updateChecklistProgress(guideId, total) {
+      const done = checklistState[guideId] ? checklistState[guideId].size : 0;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById('checklistProgressText').textContent = `${done} of ${total} done`;
+      document.getElementById('checklistProgressBar').style.width = `${pct}%`;
+    }
+
+    function closeDrawer() {
+      drawerBackdrop.classList.add('opacity-0');
+      drawerPanel.classList.add('translate-x-full');
+      document.body.style.overflow = '';
+      setTimeout(() => {
+        guideDrawer.classList.add('hidden');
+      }, 280);
+    }
+
+    // --- Event Listeners ---
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !searchQuery);
+      renderGuides();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInput.focus();
+      renderGuides();
+    });
+
+    document.querySelectorAll('.quick-tag').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const q = btn.dataset.query;
+        searchQuery = q;
+        searchInput.value = q;
+        activeCategory = 'All';
+        clearSearchBtn.classList.remove('hidden');
+        renderCategoryTabs();
+        renderGuides();
+        document.getElementById('guides').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      searchQuery = '';
+      searchInput.value = '';
+      activeCategory = 'All';
+      clearSearchBtn.classList.add('hidden');
+      renderCategoryTabs();
+      renderGuides();
+    });
+
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !guideDrawer.classList.contains('hidden')) {
+        closeDrawer();
+      }
+    });
+
+    // --- Initial Render ---
+    renderPortals();
+    loadGuides();
+  </script>
+</body>
+</html>
