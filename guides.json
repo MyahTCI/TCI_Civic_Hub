@@ -1,0 +1,264 @@
+[
+  {
+    "id": "work-permit-renewal",
+    "category": "Immigration",
+    "title": "Work Permit Renewal & 10-Year Cap",
+    "summary": "Step-by-step renewal guide under the Immigration Act 2026, including local recruitment logging and NIB/NHIB compliance.",
+    "lastVerified": "Dec 2026",
+    "portalName": "Border Force APS",
+    "portalUrl": "https://borderforceapps.gov.tc",
+    "checklist": [
+      "Confirm employee has not exceeded the 10-year work permit cap",
+      "Archive newspaper ads and interview logs proving local recruitment efforts",
+      "Obtain current NIB and NHIB compliance certificates",
+      "Complete employer renewal form and upload passport bio-data page",
+      "Pay non-refundable administration and repatriation fees via ePay or APS"
+    ],
+    "fees": [
+      { "item": "Administration Fee (Non-refundable)", "amount": "$150 USD" },
+      { "item": "Annual Permit Fee (Varies by category)", "amount": "$500 – $10,000+ USD" },
+      { "item": "Fast Track Option (7 business days)", "amount": "$500 USD" }
+    ],
+    "sponsorship": {
+      "placementType": "Sponsored Immigration Specialist",
+      "matchReason": "Directly matched to Work Permit filings & 10-year cap compliance",
+      "slotLabel": "Available Sponsor Slot: Immigration Law Firm or Permit Consultant",
+      "ctaText": "Inquire About This Slot"
+    }
+  },
+  {
+    "id": "investor-25-year-permit",
+    "category": "Immigration",
+    "title": "25-Year Long Term Investor Permit",
+    "summary": "Overview of the renewable 25-year Long Term Residence Permit introduced in late 2026 to replace PR-by-investment.",
+    "lastVerified": "Dec 2026",
+    "portalName": "Border Force APS",
+    "portalUrl": "https://borderforceapps.gov.tc",
+    "checklist": [
+      "Verify qualifying real estate or approved business investment threshold",
+      "Compile proof of funds and source-of-wealth documentation",
+      "Gather police record certificate from country of residence",
+      "Obtain medical/health certificate from an approved clinic",
+      "Submit application packet noting non-naturalization terms"
+    ],
+    "fees": [
+      { "item": "Application Processing Fee", "amount": "$1,500 USD" },
+      { "item": "Permit Issuance Fee (Tiered by island)", "amount": "Check APS Schedule" }
+    ],
+    "sponsorship": {
+      "placementType": "Sponsored Real Estate & Legal Partner",
+      "matchReason": "Directly matched to Investor Permits & qualifying property purchases",
+      "slotLabel": "Available Sponsor Slot: Real Estate Brokerage or Conveyancing Attorney",
+      "ctaText": "Inquire About This Slot"
+    }
+  },
+  {
+    "id": "temporary-work-permit-labour-clearance",
+    "category": "Immigration",
+    "title": "Temporary Work Permits & Labour Clearance",
+    "summary": "How employers secure short-term work permits (TWP) and complete mandatory Employment Services Labour Clearance before filing.",
+    "lastVerified": "Dec 2026",
+    "portalName": "Border Force APS",
+    "portalUrl": "https://borderforceapps.gov.tc",
+    "checklist": [
+      "Post the job vacancy locally and record responses from Turks and Caicos Islanders",
+      "Submit Labour Clearance request to the Employment Services Department",
+      "Prepare employer support letter specifying exact dates and scope of work",
+      "Upload applicant passport bio-data page, photo, and travel itinerary",
+      "Pay the Temporary Work Permit fee on APS or ePay before the worker arrives"
+    ],
+    "fees": [
+      { "item": "Labour Clearance Filing", "amount": "Check Employment Services" },
+      { "item": "Temporary Work Permit (Varies by duration)", "amount": "$150 – $500+ USD" }
+    ],
+    "sponsorship": {
+      "placementType": "Sponsored HR & Recruitment Partner",
+      "matchReason": "Directly matched to Labour Clearance postings & short-term work permits",
+      "slotLabel": "Available Sponsor Slot: HR Consultancy or Immigration Permit Agency",
+      "ctaText": "Inquire About This Slot"
+    }
+  },
+  {
+    "id": "botc-passports-status-cards",
+    "category": "Citizenship & Status",
+    "title": "BOTC Passports, National Status Cards & Belonger Status",
+    "summary": "Application steps for British Overseas Territories Citizen (BOTC) passports, TCI National Status Cards, and Belonger Status.",
+    "lastVerified": "Dec 2026",
+    "portalName": "Citizenship & Registration",
+    "portalUrl": "https://www.gov.tc/bordercontrol/services",
+    "checklist": [
+      "Confirm eligibility category (by birth, descent, grant, or spouse)",
+      "Gather certified birth, marriage, or naturalization certificates",
+      "Obtain compliant passport photographs signed by a qualified countersignatory",
+      "Complete the relevant Department of Citizenship & Registration application form",
+      "Submit biometric/supporting documents and pay fees via ePay TCI"
+    ],
+    "fees": [
+      { "item": "BOTC Passport (Adult / Child)", "amount": "Verify current schedule" },
+      { "item": "National Status Card / Replacement", "amount": "Verify current schedule" }
+    ],
+    "sponsorship": {
+      "placementType": "Sponsored Citizenship Law Partner",
+      "matchReason": "Directly matched to BOTC Passports, Status Cards & Belonger filings",
+      "slotLabel": "Available Sponsor Slot: Immigration & Citizenship Law Firm",
+      "ctaText": "Inquire About This Slot"
+    }
+  },
+  {
+    "id": "visitor-visas-extensions",
+    "category": "Immigration",
+    "title": "Visitor Visas & Extensions",
+    "summary": "Entry visa requirements for non-visa-exempt nationals and how to apply for a lawful stay extension while in TCI.",
+    "lastVerified": "Dec 2026",
+    "portalName": "Border Force APS",
+    "portalUrl": "https://borderforceapps.gov.tc",
+    "checklist": [
+      "Confirm whether your nationality requires a pre-arrival Visitor Visa",
+      "Prepare valid passport (minimum 6 months validity), return ticket, and accommodation proof",
+      "Show proof of sufficient funds for the duration of your stay",
+      "For extensions, apply before your current entry stamp expires",
+      "Pay visa or extension processing fee via Border Force APS / ePay"
+    ],
+    "fees": [
+      { "item": "Visitor Visa Application Fee", "amount": "Verify current schedule" },
+      { "item": "Visitor Stay Extension Fee", "amount": "Verify current schedule" }
+    ],
+    "sponsorship": {
+      "placementType": "Sponsored Travel & Visa Partner",
+      "matchReason": "Directly matched to Visitor Visa packets & stay extensions",
+      "slotLabel": "Available Sponsor Slot: Travel Agency or Visa Concierge Service",
+      "ctaText": "Inquire About This Slot"
+    }
+  },
+  {
+    "id": "business-registration",
+    "category": "Business & Tax",
+    "title": "Register a Business & Trade License",
+    "summary": "How to incorporate or register a local business name, apply for a Business License, and link to Inland Revenue.",
+    "lastVerified": "Dec 2026",
+    "portalName": "Inland Revenue (BusReg)",
+    "portalUrl": "https://busreg.gov.tc",
+    "checklist": [
+      "Conduct a business name availability check via K-Registry",
+      "Prepare Memorandum & Articles or sole proprietor registration details",
+      "Submit Business License application on busreg.gov.tc",
+      "Register for NIB and NHIB employer numbers if hiring staff",
+      "Pay annual license fee via ePay"
+    ],
+    "fees": [
+      { "item": "Business Name Registration", "amount": "$100 USD" },
+      { "item": "Annual Business License (varies by sector)", "amount": "$150 – $5,000 USD" }
+    ],
+    "sponsorship": {
+      "placementType": "Sponsored Corporate Service Provider",
+      "matchReason": "Directly matched to Business Incorporation, Accounting & Licensing",
+      "slotLabel": "Available Sponsor Slot: Corporate Services, CPA, or Business Law Firm",
+      "ctaText": "Inquire About This Slot"
+    }
+  },
+  {
+    "id": "vital-records-bdm",
+    "category": "Vital & Legal",
+    "title": "Birth, Death & Marriage Certificates / Reprints",
+    "summary": "Registration deadlines, reprint procedures, and fees for official vital records through the Registrar General.",
+    "lastVerified": "Dec 2026",
+    "portalName": "Registrar General",
+    "portalUrl": "https://www.gov.tc/registry/services",
+    "checklist": [
+      "Verify registration deadlines (42 days for births; 21 days for deaths)",
+      "Provide hospital/medical notification or marriage register details",
+      "Complete the appropriate Registrar General certificate request form",
+      "Present valid photo ID (or authorization letter if collecting for someone else)",
+      "Pay registration or reprint fee via ePay TCI and retain the receipt"
+    ],
+    "fees": [
+      { "item": "Birth / Death Certificate Reprint", "amount": "$20 USD" },
+      { "item": "Late Birth Registration Penalty (after 42 days)", "amount": "$200 USD" },
+      { "item": "Marriage Certificate", "amount": "$40 USD" }
+    ],
+    "sponsorship": {
+      "placementType": "Sponsored Notary & Courier Partner",
+      "matchReason": "Directly matched to vital record certification & document pickup/delivery",
+      "slotLabel": "Available Sponsor Slot: Licensed Notary Public or Local Courier Service",
+      "ctaText": "Inquire About This Slot"
+    }
+  },
+  {
+    "id": "deed-poll-apostilles",
+    "category": "Vital & Legal",
+    "title": "Deed Poll (Name Change) & Apostilles",
+    "summary": "How to legally register a change of name by Deed Poll and obtain Apostille legalization for TCI documents used overseas.",
+    "lastVerified": "Dec 2026",
+    "portalName": "Registrar General",
+    "portalUrl": "https://www.gov.tc/registry/procedures",
+    "checklist": [
+      "For Deed Poll: prepare 3 original copies signed before a qualified witness",
+      "Arrange required Gazette publication notice for legal name change",
+      "For Apostille: bring the original signed TCI public document or notarized copy",
+      "Submit documents to the Registrar General / authorized office",
+      "Pay office charges and stamp duty via ePay TCI before collection"
+    ],
+    "fees": [
+      { "item": "Deed Poll Office Registration Charge", "amount": "$100 USD" },
+      { "item": "Apostille Legalization Fee", "amount": "Verify current schedule" }
+    ],
+    "sponsorship": {
+      "placementType": "Sponsored Legal & Notary Partner",
+      "matchReason": "Directly matched to Deed Poll drafting, notarization & Apostille processing",
+      "slotLabel": "Available Sponsor Slot: Notary Public, Justice of the Peace, or Law Firm",
+      "ctaText": "Inquire About This Slot"
+    }
+  },
+  {
+    "id": "police-record",
+    "category": "Vital & Legal",
+    "title": "Apply for a TCI Police Record",
+    "summary": "Required documents, fingerprint procedures, and pickup/payment steps for residents and former residents.",
+    "lastVerified": "Dec 2026",
+    "portalName": "ePay TCI",
+    "portalUrl": "https://epaytcig.gov.tc",
+    "checklist": [
+      "Complete the Police Record application form",
+      "Attach copy of valid passport and current permit/Belonger card",
+      "Pay the required processing fee on epaytcig.gov.tc and print receipt",
+      "Schedule or attend fingerprinting (for overseas/first-time applicants)",
+      "Collect certificate or arrange authorized courier pickup"
+    ],
+    "fees": [
+      { "item": "Standard Processing Fee", "amount": "$25 USD" },
+      { "item": "Express / Expedited Fee", "amount": "$50 USD" }
+    ],
+    "sponsorship": {
+      "placementType": "Sponsored Document & Courier Partner",
+      "matchReason": "Directly matched to Police Record notarization, fingerprinting & courier delivery",
+      "slotLabel": "Available Sponsor Slot: Licensed Notary Public or Local Courier Service",
+      "ctaText": "Inquire About This Slot"
+    }
+  },
+  {
+    "id": "stamp-duty-land",
+    "category": "Property",
+    "title": "Property Transfer & Stamp Duty",
+    "summary": "Plain-English guide to calculating Stamp Duty, registering land transfers, and checking title status.",
+    "lastVerified": "Dec 2026",
+    "portalName": "TCI Land Registry",
+    "portalUrl": "https://gov.tc",
+    "checklist": [
+      "Order an official Land Register extract to verify title and charges",
+      "Confirm applicable Stamp Duty band based on island and purchase price",
+      "Execute transfer instrument before a qualified witness or attorney",
+      "Submit stamped transfer documents to the Land Registry",
+      "Collect updated Land Certificate once registration completes"
+    ],
+    "fees": [
+      { "item": "Stamp Duty (Tiered by island & value)", "amount": "6.5% – 10% (typical bands)" },
+      { "item": "Land Registry Filing Fee", "amount": "$50 – $150 USD" }
+    ],
+    "sponsorship": {
+      "placementType": "Sponsored Conveyancing & Valuation Partner",
+      "matchReason": "Directly matched to Property Transfers, Stamp Duty & Title Checks",
+      "slotLabel": "Available Sponsor Slot: Conveyancing Attorney or Property Valuer",
+      "ctaText": "Inquire About This Slot"
+    }
+  }
+]
